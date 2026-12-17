@@ -1,44 +1,60 @@
 # Tic-Tac-Toe with Minimax
 
-A desktop Tic-Tac-Toe game where you play as **X** against an AI that plays as **O**. The AI uses the Minimax search algorithm to examine possible moves and choose an optimal one. With optimal play from both sides, the game ends in a draw.
+A local web application where you play Tic-Tac-Toe as **X** against an AI that plays as **O**. The browser provides the game board, while a Python FastAPI server applies the game rules and asks the Minimax algorithm to choose the AI's move. With optimal play from both sides, the game ends in a draw.
 
 ## Features
 
-- A graphical 3 × 3 game board built with Python's Tkinter library.
-- The human player goes first as **X**; the AI responds as **O**.
-- Minimax searches the possible game outcomes to select the AI's move.
-- The interface displays whose turn it is and whether the game was won, lost, or drawn.
-- A **New game** button resets the board.
+- Responsive 3-by-3 game board for desktop and mobile browsers.
+- Human player goes first as **X**; the AI responds as **O**.
+- Minimax searches the possible game outcomes to select an optimal AI move.
+- Turn and game result messages, winning line highlight, and a **New game** button.
+- Game state is stored in a signed session cookie; no database is needed.
 
 ## How the code works
 
 - `engine.py` contains the game rules and AI: it checks for wins and draws, finds empty cells, evaluates board positions, and uses the recursive `minimax()` function and `best_move()` to choose the AI's move.
-- `gui.py` creates the Tkinter window and board, handles player clicks, calls the game engine for the AI's response, and displays the result.
-- `main.py` starts the graphical application.
-- `requirements.txt` is not used to install dependencies. The game uses only Python's standard library and has no third-party package requirements.
+- `main.py` runs the FastAPI application and provides the game and move API.
+- `templates/index.html` contains the page structure.
+- `static/style.css` styles the responsive game interface.
+- `static/game.js` draws the board, sends player moves to the server, and updates the page.
+- `requirements.txt` lists FastAPI and Uvicorn, the ASGI server used to run the application.
 
 ## Tools and technologies
 
-- **Python 3** for the game and its logic.
-- **Tkinter** for the desktop graphical user interface.
+- **Python 3** for the game engine and web server.
+- **FastAPI** for serving the page and handling game requests.
+- **Uvicorn** to run the FastAPI application.
+- **HTML, CSS, and JavaScript** for the browser interface.
 - **Minimax** for adversarial game-tree search. The AI evaluates terminal positions as a win (`1`), draw (`0`), or loss (`-1`) from its perspective.
 - **Python `venv`** for an isolated project environment.
 
 ## Run with Git Bash
 
-Install Python 3 and Git Bash, then open Git Bash in the project folder. Create and activate a virtual environment, then launch the game:
+Install Python 3 and Git Bash. Open Git Bash in the project folder and create the virtual environment:
 
 ```bash
-python3 -m venv .venv
-source .venv/Scripts/activate  # Git Bash on Windows
-# On macOS or Linux, use: source .venv/bin/activate
+python -m venv .venv
+```
+
+Activate it in Git Bash on Windows:
+
+```bash
+source .venv/Scripts/activate
+```
+
+On macOS or Linux, activate it with:
+
+```bash
+source .venv/bin/activate
+```
+
+Then, on all platforms, install the dependencies and start the application:
+
+```bash
+python -m pip install -r requirements.txt
 python main.py
 ```
 
-To play again later, open Git Bash in the project folder, activate the existing environment with the command for your operating system, and run:
+Open **http://127.0.0.1:8000** in your browser to play. Keep the terminal running while you use the game. Stop the local server with **Ctrl+C**.
 
-```bash
-python main.py
-```
-
-Tkinter is included with many Python distributions. If Python reports `No module named tkinter`, install a Python distribution that includes Tcl/Tk. Tkinter is a standard-library module and cannot be installed using `requirements.txt`.
+For later sessions, open Git Bash in the project folder, activate `.venv` using the command for your operating system, and run `python main.py` again.
